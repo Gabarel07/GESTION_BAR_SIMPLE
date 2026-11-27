@@ -1,0 +1,8 @@
+# Ne jamais publier les données du bar
+*.db
+rapports/
+.venv/
+__pycache__/
+build/
+dist/
+*.spec

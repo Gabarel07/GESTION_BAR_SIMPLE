@@ -1,0 +1,10 @@
+# Aucune dépendance obligatoire : Tkinter et SQLite sont inclus dans Python.
+
+# Optionnel : photos des employés (affichage futur)
+# pillow>=10.0
+
+# Optionnel : export PDF des rapports (évolution future)
+# reportlab>=4.0
+
+# Uniquement pour fabriquer le .exe (voir README.md)
+# pyinstaller>=6.0

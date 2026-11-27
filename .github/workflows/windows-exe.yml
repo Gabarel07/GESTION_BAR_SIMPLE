@@ -1,0 +1,25 @@
+# Fabrique GestionBar.exe sur un ordinateur Windows hébergé par GitHub (gratuit).
+# Utilisation : pousser ce dossier sur GitHub (le dossier gestion_bar = racine du
+# dépôt), onglet « Actions » > « Construire GestionBar.exe » > « Run workflow »,
+# puis télécharger le fichier dans « Artifacts ».
+name: Construire GestionBar.exe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer PyInstaller
+        run: python -m pip install pyinstaller
+      - name: Fabriquer l'exécutable
+        run: python -m PyInstaller --noconsole --onefile --name GestionBar main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GestionBar-windows
+          path: dist/GestionBar.exe
